@@ -3,6 +3,8 @@ CREATE TABLE users (
  email TEXT NOT NULL UNIQUE CHECK(email=lower(email)),
  password_hash TEXT,
  email_verified_at TIMESTAMPTZ,
+ nickname TEXT,
+ avatar_key TEXT,
  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE TABLE email_verifications (
@@ -14,6 +16,15 @@ CREATE TABLE email_verifications (
  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX email_verifications_user_idx ON email_verifications(user_id);
+CREATE TABLE password_resets (
+ id BIGSERIAL PRIMARY KEY,
+ user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ token_hash CHAR(64) NOT NULL UNIQUE,
+ expires_at TIMESTAMPTZ NOT NULL,
+ used_at TIMESTAMPTZ,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX password_resets_user_idx ON password_resets(user_id);
 CREATE TABLE photos (
  id BIGSERIAL PRIMARY KEY,
  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,

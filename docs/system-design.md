@@ -33,6 +33,8 @@
 
 トークンは一回限り・期限付き・DBにはハッシュのみ保存する。登録・再送・ログインにレート制限を設ける。パスワードはPHP標準の `password_hash` / `password_verify` を利用する。セッションCookieはHTTPS専用、HttpOnly、SameSiteを設定し、ログイン時にIDを再生成する。CSRF対策を適用する。
 
+パスワード再設定では、登録済み・メール確認済みアカウントにのみ30分有効の一回限りトークンをメールで送る。画面応答はアカウントの有無を明かさない。DBにはトークンハッシュだけを保存し、メールリンクはURLフラグメントを使ってアクセスログにトークンを含めない。プロフィール画像は公開領域外へ置き、認証済みの本人だけに返す。
+
 ## 写真アップロード・閲覧
 
 1. 認証済み利用者が画像を選び、必要に応じて位置情報取得を明示操作する。
@@ -50,6 +52,7 @@
 |---|---|---|
 | `users` | `id`, `email_normalized`, `password_hash`, `email_verified_at`, `created_at`, `status` | メール一意。初期は一般利用者のみ |
 | `email_verifications` | `id`, `user_id`, `token_hash`, `expires_at`, `used_at`, `created_at` | 仮登録および確認リンク管理。平文トークンを保存しない |
+| `password_resets` | `id`, `user_id`, `token_hash`, `expires_at`, `used_at`, `created_at` | パスワード再設定用の一回限り・期限付きトークン |
 | `photos` | `id`, `user_id`, `storage_key`, `original_name`, `mime_type`, `size_bytes`, `sha256`, `uploaded_at`, `captured_at_raw`, `captured_at`, `captured_timezone`, `latitude`, `longitude`, `location_accuracy_m`, `location_source`, `metadata_status` | `user_id` を全検索・更新の認可条件に含める |
 | `photo_comments` | `id`, `photo_id`, `user_id`, `body`, `created_at`, `updated_at` | 所有者が管理。初期はテキストコメント |
 

@@ -36,6 +36,10 @@
 - セッション保存先変更に伴い、更新反映直後は既存利用者が一度ログインし直す必要がある。
 - Git管理する版番号は public/index.php とService Workerのキャッシュ版を同時更新する。
 - v0.3.2では日時を日本時間に変換し曜日付きで表示する。メニューは外側のクリック／タップとEscapeキーで閉じる。
+- v0.5.0は `database/migrations/20261210_password_resets.sql` と `database/migrations/20261210_profile_fields.sql` を適用してから公開する。パスワード再設定トークンはDBにハッシュのみ保存し、メールリンクは30分で失効する。
+- プロフィール画像は公開領域外の `storage/avatars/` に保存し、`/task-rec/avatar` でログイン中の本人にだけ返す。写真削除は本人の所有条件でDB行を削除してから、公開領域外の原本を削除する。
+- 新規POST route（forgot-password、reset-password、profile、delete-photo）とGET route（forgot-password、reset-password、profile、avatar）をVPS NginxのPHP route allowlistへ含める。プロフィール画像は最大5MB、既存POST本文上限16MB内。
+- 2026-12-10反映済み。PostgreSQLに2つのマイグレーションを適用し、パスワード再設定テーブル権限を確認。Nginx変更前の退避は `/var/backups/task-rec-20261210/task-rec.conf.pre-v050`。`nginx -t` 成功後reloadし、ログイン・再設定画面HTTP 200、未認証プロフィール・アバターHTTP 303を確認。
 
 ## 初期運用前チェック
 

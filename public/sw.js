@@ -1,4 +1,4 @@
-const CACHE_NAME = "task-rec-static-v0.3.2";
+const CACHE_NAME = "task-rec-static-v0.5.0";
 const STATIC_URLS = ["./style.css", "./manifest.webmanifest", "./icon.svg"];
 const STATIC_PATHS = new Set(STATIC_URLS.map((path) => new URL(path, self.registration.scope).pathname));
 
