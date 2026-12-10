@@ -1,0 +1,21 @@
+{
+  "id": "/task-rec/",
+  "name": "task-rec 現地記録",
+  "short_name": "task-rec",
+  "description": "現地確認の記録とエビデンスを保管します",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6f7",
+  "theme_color": "#173b52",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

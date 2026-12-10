@@ -27,6 +27,15 @@
 - 現在地取得チェックは初期オン。未許可・取得失敗時は現在地なしで保存する。画像由来のEXIF GPSは別扱い。
 - ロールバックはアプリコードとNginxスニペットを前版へ戻す。追加したDB列は削除せず保持する。
 
+## PWAと30日セッション（2026-12-10）
+
+- /task-rec/manifest.webmanifest と /task-rec/sw.js、SVGアイコンを公開するNginx exact locationを設定する。Service Workerのキャッシュ対象はCSS、マニフェスト、アイコンだけ。認証ページ、写真、位置情報、コメントなどの記録内容はキャッシュしない。
+- セッションCookieはHttpOnly、Secure、SameSite=Lax、アプリパス限定で、アクセスごとに30日後へ更新する。PHPセッションのGC期間も30日にする。
+- 他サイトのPHPセッションGCと干渉しないよう /home/codex/task-rec/sessions/ に分離し、www-dataだけがアクセスできるモード0700で保持する。環境設定のSESSION_PATHで指定する。
+- ログアウト時はサーバー側セッションを破棄し、Cookieも失効させる。
+- セッション保存先変更に伴い、更新反映直後は既存利用者が一度ログインし直す必要がある。
+- Git管理する版番号は public/index.php とService Workerのキャッシュ版を同時更新する。
+
 ## 初期運用前チェック
 
 - PHP実行バージョン、pdo_pgsql、EXIF、画像処理拡張、PHP-FPM poolと実行ユーザーを確認する。初回配置時点でPHP 8.3、pdo_pgsql、exif、fileinfo、mbstringを確認した。
