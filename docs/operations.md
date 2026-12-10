@@ -18,6 +18,15 @@
 - メール: PHP mail() から既存Postfixを利用。Postfixサービスは稼働中。実利用者の受信箱での到達は未確認。
 - ロールバックはNginx include/snippetを戻して公開経路を停止する。写真とDBは誤削除防止のため自動削除しない。
 
+## カメラ撮影・写真詳細の追加（2026-12-10）
+
+- カメラをブラウザーで起動して撮影したJPEGのみを受け付ける。画像ライブラリ選択の入力UIは置かない。`getUserMedia` の利用にはHTTPSと利用者のカメラ許可が必要。
+- 写真詳細URL `/task-rec/photo/{id}` をPHP-FPMへルーティングする。
+- `database/migrations/20261210_camera_capture_metadata.sql` を `task_rec` DBに適用し、ブラウザー撮影時刻、位置取得元、位置精度を追加する。
+- 写真のコメント列と、認証済み本人だけが更新できるコメント保存POST `/task-rec/comment` を追加する。
+- 現在地取得チェックは初期オン。未許可・取得失敗時は現在地なしで保存する。画像由来のEXIF GPSは別扱い。
+- ロールバックはアプリコードとNginxスニペットを前版へ戻す。追加したDB列は削除せず保持する。
+
 ## 初期運用前チェック
 
 - PHP実行バージョン、pdo_pgsql、EXIF、画像処理拡張、PHP-FPM poolと実行ユーザーを確認する。初回配置時点でPHP 8.3、pdo_pgsql、exif、fileinfo、mbstringを確認した。

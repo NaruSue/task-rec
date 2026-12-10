@@ -24,7 +24,11 @@ CREATE TABLE photos (
  uploaded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
  captured_at_raw TEXT,
  captured_at TIMESTAMP,
+ camera_captured_at TIMESTAMPTZ,
+ comment TEXT,
  latitude DOUBLE PRECISION CHECK(latitude BETWEEN -90 AND 90),
- longitude DOUBLE PRECISION CHECK(longitude BETWEEN -180 AND 180)
+ longitude DOUBLE PRECISION CHECK(longitude BETWEEN -180 AND 180),
+ location_source TEXT CHECK(location_source IN ('exif','device','unknown')),
+ location_accuracy_m DOUBLE PRECISION CHECK(location_accuracy_m IS NULL OR location_accuracy_m>=0)
 );
 CREATE INDEX photos_user_date_idx ON photos(user_id,uploaded_at DESC);
