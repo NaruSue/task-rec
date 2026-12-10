@@ -7,10 +7,21 @@
 - 写真保存領域はアプリ実行ユーザーだけが書き込み可能とし、定期バックアップ対象へ含める。
 - `/task-rec` 固有のNginx location/PHP-FPM連携は既存 `loose.bz` 設定を調査してから設計・変更する。現在の設定を推測で編集しない。
 
+## 2026-12-10 初回MVP配置
+
+- URL: https://loose.bz/task-rec/
+- アプリ: /home/codex/task-rec/、PHP 8.3-FPMで実行。
+- Nginx route: /etc/nginx/snippets/task-rec.conf を既存 /etc/nginx/conf.d/loose.bz.conf からinclude。設定バックアップは /var/backups/task-rec-20261210/loose.bz.conf。
+- Nginx設定テスト後にreloadし、設定テストとHTTPアクセスを確認。
+- DB: PostgreSQLの専用 task_rec DBと task_rec_appロールを作成。認証情報は .env のみ。
+- 写真保存: /home/codex/task-rec/storage/photos/。ドキュメントルート外でwww-dataのみアクセス可能。
+- メール: PHP mail() から既存Postfixを利用。Postfixサービスは稼働中。実利用者の受信箱での到達は未確認。
+- ロールバックはNginx include/snippetを戻して公開経路を停止する。写真とDBは誤削除防止のため自動削除しない。
+
 ## 初期運用前チェック
 
-- PHP実行バージョン、`pdo_pgsql`、EXIF、画像処理拡張、PHP-FPM poolと実行ユーザーを確認する。
-- PostgreSQLのバージョン、接続方式、既存DB構成、バックアップ手順を確認する。
+- PHP実行バージョン、pdo_pgsql、EXIF、画像処理拡張、PHP-FPM poolと実行ユーザーを確認する。初回配置時点でPHP 8.3、pdo_pgsql、exif、fileinfo、mbstringを確認した。
+- PostgreSQLのバージョン、接続方式、既存DB構成、バックアップ手順を確認する。初回配置時点でPostgreSQL 16.14を確認した。
 - メール送信の利用可能な方式、送信元ドメイン認証、送信制限、受信テストを確認する。
 - Nginx、PHPのリクエスト本文サイズと実行時間を、合意した写真上限に合わせる。
 - 写真原本とDBを同じ復旧時点へ戻せるバックアップ/リストア手順を整える。
